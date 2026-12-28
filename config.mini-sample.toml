@@ -1,0 +1,13 @@
+# Essai sur les quatre factures fictives de sample/ (scan_0042 à scan_0045).
+# Clé Gemini : à définir dans la variable d’environnement GEMINI_API_KEY, jamais dans ce fichier versionné.
+input_dir = "sample"
+output_dir = "test-output/mini-sample"
+# Les factures sont en anglais.
+ocr_languages = "eng"
+names_file = "names.mini-sample.toml"
+keywords_file = "keywords.mini-sample.toml"
+prompts_file = "prompts.mini-sample.toml"
+gemini_model = "gemini-2.5-flash"
+gemini_base_url = "https://generativelanguage.googleapis.com/v1beta"
+gemini_min_call_interval_seconds = 6
+gemini_max_text_chars = 200000

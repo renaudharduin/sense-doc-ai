@@ -1,0 +1,32 @@
+# Prompts envoyés à Gemini, relus à chaque lancement.
+# Analyse : intro, keywords et document, sans la liste des mots-clés connus ; un appel par morceau de texte
+# d’au plus gemini_max_text_chars caractères.
+# Recomposition, seulement pour un texte en plusieurs morceaux : recompose seul, sans le document.
+# Normalisation : normalize seul, sans le document.
+# Variables remplacées par SenseDoc AI : {fields} dans intro, {text} dans document (le texte d’un morceau),
+# {proposed} (mots-clés proposés par morceau) dans recompose,
+# {proposed} (mots-clés proposés) et {known} (mots-clés connus et leurs synonymes) dans normalize.
+
+intro = "Réponds uniquement par un objet JSON contenant le ou les champs : {fields}."
+
+keywords = '''
+"keywords" : liste d’un à cinq mots-clés distincts qui décrivent le sujet de ce document, du plus au moins important.
+Chaque mot-clé est court (un ou deux mots), au singulier.'''
+
+document = '''
+Document :
+{text}'''
+
+normalize = '''
+Réponds uniquement par un objet JSON {"keywords": [...]}.
+Mots-clés proposés pour un document, dans l’ordre : {proposed}
+Pour chacun, si la liste ci-dessous contient un mot-clé ou un synonyme de même sens, remplace-le par ce mot-clé de la liste, écrit comme dans la liste ; sinon garde-le tel quel.
+Renvoie autant de mots-clés, dans le même ordre.
+Liste :
+{known}'''
+
+recompose = '''
+Réponds uniquement par un objet JSON {"keywords": [...]}.
+Un long document a été analysé par morceaux. Mots-clés proposés pour chaque morceau, dans l’ordre du document : {proposed}
+Choisis parmi ces mots-clés d’un à cinq mots-clés distincts, représentatifs du document entier, du plus au moins important.
+Écris chaque mot-clé retenu comme dans les propositions.'''

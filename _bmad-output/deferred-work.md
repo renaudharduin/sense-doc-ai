@@ -1,0 +1,3 @@
+- source_plan: _bmad-output/epic-sensedoc-ai/tickets/story-renommer-sur-place-apres-une-temporisation-plan.md
+  summary: Avoid repeating OCR on a page that already has an invisible text layer (from SenseDoc OCR or the scanner), while still applying OCR to images on mixed pages.
+  evidence: On December 10, 2026, the user noted that repeating OCR on existing text is unnecessary; a strict rule (no OCR whenever a page has text) would conflict with FR-5 on mixed pages. The OCR rule belongs to story 1, which has already shipped; the user chose a separate story, to be created with Sofia (REPLAN). This would also address the possible second text layer in the edge case from story 7 (rename failure after updating the file).

@@ -1,0 +1,7 @@
+# Mots-clés de référence et leurs synonymes, comparés sans tenir compte de la casse.
+# Gemini reçoit cette liste pour réutiliser les mêmes mots-clés d’un PDF à l’autre.
+# SenseDoc AI ajoute les mots-clés appris en fin de fichier, sans modifier les lignes existantes.
+
+[[keyword]]
+name = "inflation"
+synonyms = ["hausse des prix", "price increase"]

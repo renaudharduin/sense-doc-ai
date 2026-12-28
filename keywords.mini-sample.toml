@@ -1,0 +1,8 @@
+# Mots-clés de départ pour les factures de sample/.
+# SenseDoc AI ajoute les mots-clés appris en fin de fichier, sans modifier les lignes existantes.
+
+[[keyword]]
+name = "invoice"
+
+[[keyword]]
+name = "hotel"

@@ -1,0 +1,27 @@
+input_dir = "input"
+output_dir = "output"
+ocr_languages = "eng"
+# tessdata_dir = 'C:\Program Files\Tesseract-OCR\tessdata'
+names_file = "names.toml"
+keywords_file = "keywords.toml"
+prompts_file = "prompts.toml"
+# Clé API facultative ici (ce fichier copié en config.toml est ignoré par Git) ; GEMINI_API_KEY est prioritaire.
+# gemini_api_key = "votre clé"
+gemini_model = "gemini-2.5-flash"
+# URL de l’API Gemini, obligatoire ; GEMINI_BASE_URL est prioritaire.
+gemini_base_url = "https://generativelanguage.googleapis.com/v1beta"
+# Intervalle minimal en secondes entre deux requêtes Gemini, relances et PDF suivants compris.
+gemini_min_call_interval_seconds = 6
+# Nombre maximal de caractères du texte extrait envoyés à Gemini par appel : un texte plus long est découpé en morceaux de cette taille,
+# analysés chacun par un appel, puis leurs mots-clés sont recomposés par un appel de plus ; tout le texte est analysé.
+gemini_max_text_chars = 200000
+# Attente facultative en secondes entre le nom généré et la création de la sortie (0 par défaut), distincte de l’intervalle Gemini.
+# Avec output_dir identique à input_dir, le PDF est renommé sur place après ce délai : il garde son ancien nom pendant l’attente.
+# publish_delay_seconds = 10
+# Service Windows (facultatif pour la console, qui vérifie toutefois ces clés) :
+# Délai en secondes entre la détection d’un PDF et le début de son traitement (0 par défaut).
+# arrival_delay_seconds = 10
+# Intervalle en secondes entre deux lectures du dossier d’entrée (5 par défaut, strictement positif).
+# scan_interval_seconds = 5
+# Intervalle en secondes avant une nouvelle tentative d’un PDF en échec ; absent, nouvelle tentative au seul redémarrage du service.
+# retry_interval_seconds = 600

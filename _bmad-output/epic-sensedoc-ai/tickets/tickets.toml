@@ -1,0 +1,76 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Process native and scanned PDFs from the command line"
+description = "The user runs a command on a folder of PDFs and obtains copies with searchable OCR text and per-file logs."
+verify = "Verify a native PDF, a scan and a mixed page, date precedence and both OCR fallbacks."
+covers = ["R1", "R3", "R5", "R7"]
+after = []
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Find a PDF by author, topic and keywords"
+description = "The user runs the same command and finds PDFs by author, topic and keywords. LangGraph orchestrates document processing steps and Gemini analysis."
+verify = "Verify the full graph in the console, naming, targeted retries and the interval between calls."
+covers = ["R2", "R5", "R6", "R7"]
+after = [1]
+risk = "high"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Find a PDF by the people it mentions"
+description = "The user runs the same command and finds a PDF by the first names from their list that it mentions: up to three people, from most to least mentioned, follow the date in the filename."
+verify = "Verify zero, one, two and four people mentioned, ties, case, a first name outside the list, and that topics, keywords and dates remain unchanged."
+covers = ["R2", "R7"]
+after = [2]
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Find a PDF using a normalized keyword list"
+description = "The user runs the same command and finds similar documents under the same keywords: a single list, expanded as PDFs are processed, replaces topics and free keywords."
+verify = "Verify synonyms and case, appending to the list, one to five keywords, removal of topics, and that a document on another subject does not reuse known keywords."
+covers = ["R2", "R7"]
+after = [4]
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Analyze the entire text of a long PDF"
+description = "The user runs the same command on a long document: text beyond the configured limit is analyzed in multiple Gemini calls, whose keywords are recomposed before validation."
+verify = "Verify the number of calls according to the limit, a keyword taken from the end of the text, at most five keywords, the interval between calls and unchanged targeted correction."
+covers = ["R5", "R6", "R7"]
+after = [5]
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Rename in place after a delay"
+description = "The user chooses the same input and output directory: after the configured delay following name generation, the PDF is renamed in place and is not processed again."
+verify = "Verify the absence of the file before the delay and its subsequent creation, two different delays, in-place renaming and no reprocessing."
+covers = ["R1", "R5", "R7"]
+after = [6]
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Run processing as a Windows service"
+description = "The workflow tested in the console automatically processes incoming PDFs through a Windows service. The service handles collisions and recovery on restart."
+verify = "Verify startup, shutdown, delay, collisions and actual recovery on Windows using the same fixtures."
+covers = ["R1", "R4", "R5", "R6", "R7"]
+after = [7]
+risk = "high"
+refine = true

@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+test-input/
+test-output/
+test-windows.toml
+test-names.toml
+test-themes.toml
+test-keywords.toml
+corpus/
+
+# Configuration locale de l’utilisateur, jamais commitée : partir des fichiers *.example.toml.
+config.toml
+sense-doc-active.toml
+names.toml
+themes.toml
+keywords.toml
+prompts.toml
+.env
+
+# Outillage et données de travail à installer ou créer localement.
+.agents/
+_bmad/
+.claude/
+.vscode/
+CLAUDE.md
+AGENTS.md
+skills-lock.json
+service.toml
+*.log
+sensedoc-traites.json
+~$*

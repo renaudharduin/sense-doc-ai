@@ -1,0 +1,29 @@
+# Prompts envoyés à Gemini pour les factures de sample/ : en anglais, pour obtenir des mots-clés en anglais.
+# Mêmes blocs et mêmes variables que prompts.example.toml.
+
+intro = "Reply only with a JSON object containing the following field(s): {fields}."
+
+keywords = '''
+"keywords": a list of one to five distinct keywords in English, from most to least important.
+Start with the type of document, then what it is about (the service or product concerned).
+Each keyword is short (one or two words), singular and lowercase.
+Do not use names of people or companies, addresses, dates, amounts or reference numbers.
+Ignore watermarks and footer notices.'''
+
+document = '''
+Document:
+{text}'''
+
+normalize = '''
+Reply only with a JSON object {"keywords": [...]}.
+Keywords proposed for a document, in order: {proposed}
+For each one, if the list below contains a keyword or synonym with the same meaning, replace it with that keyword, written exactly as in the list; otherwise keep it unchanged.
+Return the same number of keywords, in the same order.
+List:
+{known}'''
+
+recompose = '''
+Reply only with a JSON object {"keywords": [...]}.
+A long document was analysed in pieces. Keywords proposed for each piece, in document order: {proposed}
+Choose from these keywords one to five distinct keywords that represent the whole document, from most to least important.
+Write each chosen keyword exactly as proposed.'''

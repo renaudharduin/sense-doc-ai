@@ -1,0 +1,8 @@
+# Prénoms fictifs pour les exemples ; adaptez-les aux personnes à retrouver dans les PDF. Tenu par vous seul : SenseDoc AI ne modifie jamais ce fichier.
+# Le nom porte jusqu'à trois prénoms de cette liste cités dans le texte, du plus cité au moins cité ; la casse est ignorée.
+
+[[name]]
+name = "Paul"
+
+[[name]]
+name = "Alice"
